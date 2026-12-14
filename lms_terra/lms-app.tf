@@ -1,6 +1,6 @@
 #Vpc Module
 module "vpc" {
-  source = "./modules/vpc"
+  source = "./module/vpc"
   vpc_cidr = "10.0.0.0/16"
   vpc_name = "lms-web"
   public_subnet_cidr = "10.0.1.0/24"
@@ -9,7 +9,7 @@ module "vpc" {
 
 #Module
 module "ec2" {
-    source = "./modules/ec2"
+    source = "./module/ec2"
     ami = "ami-03db9d0d2480429f1"
     instance_type = "default"
     subnet_id = module.vpc.public_subnet_id
