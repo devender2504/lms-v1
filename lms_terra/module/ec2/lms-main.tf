@@ -5,6 +5,11 @@ resource "aws_instance" "lms_ec2" {
   subnet_id = var.subnet_id
   vpc_security_group_ids = var.vpc_security_group_ids
 
+   root_block_device {
+    volume_size = 30
+    volume_type = "gp3"
+  }
+
   tags = {
     Name = "${var.instance_name}-lms-ec2"
   }
