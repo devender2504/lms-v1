@@ -11,7 +11,7 @@ module "vpc" {
 module "ec2" {
     source = "./module/ec2"
     ami = "ami-03db9d0d2480429f1"
-    instance_type = "default"
+    instance_type = "t3.micro"
     subnet_id = module.vpc.public_subnet_id
     vpc_security_group_ids = [module.vpc.public_sg_id]
     key_name = "test"
