@@ -86,7 +86,7 @@ pipeline {
                 sh '''
                     docker stop lms-frontend || true
                     docker rm lms-frontend || true
-                    docker run -d --name lms-frontend -p 8081:80 lms-frontend
+                    docker run -d --name lms-frontend -p 8082:80 lms-frontend
                 '''
             }
         }
