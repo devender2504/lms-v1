@@ -103,6 +103,7 @@ pipeline {
                 sh '''
                     kubectl apply -f deployment.yml
                     kubectl apply -f service.yml
+                    kubectl port-forward --address 0.0.0.0 service/lms-frontend-service 8081:80
 
                     kubectl rollout status deployment/lms-frontend
                 '''
